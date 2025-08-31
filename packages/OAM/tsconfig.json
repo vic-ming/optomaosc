@@ -1,0 +1,19 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@optoma/shared": ["../shared"],
+      "@optoma/shared/*": ["../shared/*"],
+      "@/*": ["./*"]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "pages/**/*"
+, "style", "users", "utils"  ],
+  "exclude": [
+    "node_modules"
+  ]
+} 

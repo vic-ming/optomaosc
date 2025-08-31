@@ -1,0 +1,34 @@
+{
+  "name": "optoma-monorepo",
+  "version": "1.6.8",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:OSC": "pnpm --filter OSC dev",
+    "dev:OAM": "pnpm --filter OAM dev",
+    "dev:both": "./scripts/dev.sh",
+    "build:OSC": "pnpm --filter OSC build",
+    "build:OAM": "pnpm --filter OAM build",
+    "build:all": "./scripts/build-all.sh",
+    "start:OSC": "pnpm --filter OSC start",
+    "start:OAM": "pnpm --filter OAM start",
+    "dev:shared": "pnpm --filter shared dev",
+    "build:shared": "pnpm --filter shared build",
+    "install:all": "pnpm install",
+    "clean": "pnpm --filter '*' clean && rm -rf packages/*/node_modules && rm -rf packages/*/.next",
+    "lint": "pnpm --filter '*' lint",
+    "test": "pnpm --filter '*' test",
+    "typecheck": "pnpm --filter '*' typecheck",
+    "setup": "pnpm install && echo '✅ Setup complete! Run pnpm dev:both to start both applications.'",
+    "cleanup": "./scripts/cleanup.sh",
+    "fix-imports": "./scripts/fix-imports.sh"
+  },
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "env-cmd": "^10.1.0",
+    "typescript": "4.8.4"
+  },
+  "packageManager": "pnpm@8.0.0"
+}
